@@ -47,7 +47,7 @@ async function sendJson(url: string, method: string, body?: unknown): Promise<Re
 export function useTransactions(): UseTransactions {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [query, setQuery] = useState('');
-  const [searchTerm, setSearchTerm] = useState('');
+  const [debouncedQuery, setDebouncedQuery] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -62,18 +62,21 @@ export function useTransactions(): UseTransactions {
     };
   }, []);
 
-  const debouncedSetSearchTerm = useMemo(() => debounce(setSearchTerm, 250), []);
+  const debouncedSetQuery = useMemo(
+    () => debounce(setDebouncedQuery, 250),
+    [],
+  );
 
   const results = useMemo(() => {
-    const term = searchTerm.trim().toLowerCase();
+    const term = debouncedQuery.trim().toLowerCase();
     return term
       ? transactions.filter((t) => t.description.toLowerCase().includes(term))
       : transactions;
-  }, [transactions, searchTerm]);
+  }, [transactions, debouncedQuery]);
 
   const onSearch = (value: string) => {
     setQuery(value);
-    debouncedSetSearchTerm(value);
+    debouncedSetQuery(value);
   };
 
   const createTransaction = async (input: TransactionInput) => {
