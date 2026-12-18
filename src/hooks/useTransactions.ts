@@ -21,7 +21,7 @@ export interface UseTransactions {
 export function useTransactions(): UseTransactions {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [query, setQuery] = useState('');
-  const [results, setResults] = useState<Transaction[]>([]);
+  const [debouncedQuery, setDebouncedQuery] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -30,30 +30,27 @@ export function useTransactions(): UseTransactions {
       .then((data: Transaction[]) => {
         if (!active) return;
         setTransactions(data);
-        setResults(data);
       });
     return () => {
       active = false;
     };
   }, []);
 
-  const debouncedSearch = useMemo(
-    () =>
-      debounce((q: string) => {
-        const term = q.trim().toLowerCase();
-        const next = term
-          ? transactions.filter((t) =>
-              t.description.toLowerCase().includes(term),
-            )
-          : transactions;
-        setResults(next);
-      }, 250),
-    [transactions],
+  const debouncedSetQuery = useMemo(
+    () => debounce(setDebouncedQuery, 250),
+    [],
   );
+
+  const results = useMemo(() => {
+    const term = debouncedQuery.trim().toLowerCase();
+    return term
+      ? transactions.filter((t) => t.description.toLowerCase().includes(term))
+      : transactions;
+  }, [transactions, debouncedQuery]);
 
   const onSearch = (value: string) => {
     setQuery(value);
-    debouncedSearch(query);
+    debouncedSetQuery(value);
   };
 
   return { transactions, results, query, onSearch };
