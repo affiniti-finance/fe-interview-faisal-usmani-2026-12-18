@@ -100,6 +100,20 @@ body {
   outline-offset: 1px;
 }
 
+.filter-select {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.filter-select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
 .result-count {
   color: var(--muted);
   font-size: 12px;
@@ -162,6 +176,11 @@ body {
 .txn-date {
   color: var(--muted);
   white-space: nowrap;
+}
+
+.txn-type {
+  color: var(--muted);
+  text-transform: capitalize;
 }
 
 .txn-amount {

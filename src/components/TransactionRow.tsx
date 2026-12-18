@@ -48,6 +48,7 @@ export function TransactionRow({
         </span>
       </td>
       <td className="txn-date">{formatDate(transaction.createdAt)}</td>
+      <td className="txn-type">{transaction.type}</td>
       <td
         className={
           isCredit ? 'txn-amount txn-amount--credit' : 'txn-amount'

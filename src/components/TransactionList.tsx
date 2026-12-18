@@ -18,7 +18,7 @@ export function TransactionList({
 }: TransactionListProps) {
   if (transactions.length === 0) {
     return (
-      <p className="empty-state">No transactions match your search.</p>
+      <p className="empty-state">No transactions match your search or filters.</p>
     );
   }
 
@@ -29,6 +29,7 @@ export function TransactionList({
           <th>Description</th>
           <th>Status</th>
           <th>Date</th>
+          <th>Type</th>
           <th className="txn-amount">Amount</th>
           <th className="txn-actions">
             <span className="visually-hidden">Actions</span>
