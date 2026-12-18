@@ -5,12 +5,16 @@ interface TransactionListProps {
   transactions: Transaction[];
   selectedId: string | null;
   onSelect: (transaction: Transaction) => void;
+  onEdit: (transaction: Transaction) => void;
+  onDelete: (transaction: Transaction) => void;
 }
 
 export function TransactionList({
   transactions,
   selectedId,
   onSelect,
+  onEdit,
+  onDelete,
 }: TransactionListProps) {
   if (transactions.length === 0) {
     return (
@@ -27,6 +31,9 @@ export function TransactionList({
           <th>Date</th>
           <th>Type</th>
           <th className="txn-amount">Amount</th>
+          <th className="txn-actions">
+            <span className="visually-hidden">Actions</span>
+          </th>
         </tr>
       </thead>
       <tbody>
@@ -36,6 +43,8 @@ export function TransactionList({
             transaction={transaction}
             isSelected={transaction.id === selectedId}
             onSelect={onSelect}
+            onEdit={onEdit}
+            onDelete={onDelete}
           />
         ))}
       </tbody>

@@ -35,3 +35,6 @@ export interface Transaction {
   /** ISO 8601 timestamp. */
   createdAt: string;
 }
+
+/** The fields a client sends to create or update a transaction. */
+export type TransactionInput = Omit<Transaction, 'id'>;

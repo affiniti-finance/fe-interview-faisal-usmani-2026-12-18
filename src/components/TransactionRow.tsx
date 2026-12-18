@@ -1,10 +1,13 @@
 import { formatCents } from '../lib/money';
+import { RowActionsMenu } from './RowActionsMenu';
 import type { Transaction } from '../types';
 
 interface TransactionRowProps {
   transaction: Transaction;
   isSelected: boolean;
   onSelect: (transaction: Transaction) => void;
+  onEdit: (transaction: Transaction) => void;
+  onDelete: (transaction: Transaction) => void;
 }
 
 function formatDate(iso: string): string {
@@ -19,6 +22,8 @@ export function TransactionRow({
   transaction,
   isSelected,
   onSelect,
+  onEdit,
+  onDelete,
 }: TransactionRowProps) {
   const isCredit = transaction.amountCents > 0;
 
@@ -50,6 +55,13 @@ export function TransactionRow({
         }
       >
         {formatCents(transaction.amountCents, transaction.currency)}
+      </td>
+      <td className="txn-actions">
+        <RowActionsMenu
+          label={transaction.description}
+          onEdit={() => onEdit(transaction)}
+          onDelete={() => onDelete(transaction)}
+        />
       </td>
     </tr>
   );
