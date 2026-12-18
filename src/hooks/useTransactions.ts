@@ -38,7 +38,7 @@ export interface UseTransactions {
 export function useTransactions(): UseTransactions {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [query, setQuery] = useState('');
-  const [searchResults, setSearchResults] = useState<Transaction[]>([]);
+  const [debouncedQuery, setDebouncedQuery] = useState('');
   const [status, setStatus] = useState<StatusFilter>('all');
   const [type, setType] = useState<TypeFilter>('all');
 
@@ -49,30 +49,27 @@ export function useTransactions(): UseTransactions {
       .then((data: Transaction[]) => {
         if (!active) return;
         setTransactions(data);
-        setSearchResults(data);
       });
     return () => {
       active = false;
     };
   }, []);
 
-  const debouncedSearch = useMemo(
-    () =>
-      debounce((q: string) => {
-        const term = q.trim().toLowerCase();
-        const next = term
-          ? transactions.filter((t) =>
-              t.description.toLowerCase().includes(term),
-            )
-          : transactions;
-        setSearchResults(next);
-      }, 250),
-    [transactions],
+  const debouncedSetQuery = useMemo(
+    () => debounce(setDebouncedQuery, 250),
+    [],
   );
+
+  const searchResults = useMemo(() => {
+    const term = debouncedQuery.trim().toLowerCase();
+    return term
+      ? transactions.filter((t) => t.description.toLowerCase().includes(term))
+      : transactions;
+  }, [transactions, debouncedQuery]);
 
   const onSearch = (value: string) => {
     setQuery(value);
-    debouncedSearch(query);
+    debouncedSetQuery(value);
   };
 
   const results = useMemo(
